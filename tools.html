@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Free Money Math Toolkit — Stoned Trader</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #061611; color: #f3f4f6; max-width: 720px; margin: 36px auto; padding: 0 18px; line-height: 1.55; }
+    h1 { color: #facc15; margin-bottom: 6px; }
+    h2 { color: #34d399; margin-top: 0; font-size: 20px; }
+    .sub { color: #a7f3d0; margin-bottom: 24px; }
+    .card { background: #0d2b22; border: 1px solid #1f3b33; border-radius: 16px; padding: 20px; margin: 18px 0; }
+    label { display: block; font-size: 14px; color: #cbd5e1; margin-top: 10px; }
+    input { width: 100%; box-sizing: border-box; padding: 10px 12px; margin-top: 4px; border-radius: 10px; border: 1px solid #34d399; background: #071d17; color: #fff; font-size: 16px; }
+    .out { margin-top: 14px; padding: 14px; border-radius: 12px; background: #071d17; border: 1px solid #facc15; color: #facc15; font-weight: 700; font-size: 18px; }
+    a { color: #34d399; }
+    .cta { text-align: center; margin-top: 28px; font-size: 15px; }
+  </style>
+</head>
+<body>
+  <h1>Stoned Trader Free Money Math Toolkit</h1>
+  <p class="sub">No signup. No fluff. Real arithmetic for everyday investors (@realstonedtrader).</p>
+
+  <div class="card">
+    <h2>1. Monthly Leak -> 10-Year S&amp;P 500 Opportunity Cost</h2>
+    <label>Monthly recurring bill / subscription ($)<input id="leak" type="number" value="150" oninput="calc()" /></label>
+    <label>Assumed annual market return (%)<input id="ret" type="number" value="8" oninput="calc()" /></label>
+    <div class="out" id="leakOut"></div>
+  </div>
+
+  <div class="card">
+    <h2>2. Credit Card APR Minimum-Payment Trap</h2>
+    <label>Card balance ($)<input id="bal" type="number" value="5000" oninput="calc()" /></label>
+    <label>APR (%)<input id="apr" type="number" value="24" oninput="calc()" /></label>
+    <label>Monthly payment ($)<input id="pay" type="number" value="150" oninput="calc()" /></label>
+    <div class="out" id="aprOut"></div>
+  </div>
+
+  <p class="cta">
+    Follow daily live $1,000 Challenge scoreboards on
+    <a href="https://www.tiktok.com/@realstonedtrader">TikTok (@realstonedtrader)</a> &amp;
+    <a href="https://www.youtube.com/@RealStonedTrader">YouTube Shorts (@RealStonedTrader)</a>.<br/>
+    <small>Educational math calculators only — not financial advice.</small>
+  </p>
+
+  <script>
+    function calc() {
+      const m = Math.max(0, parseFloat(document.getElementById("leak").value) || 0);
+      const r = Math.max(0, parseFloat(document.getElementById("ret").value) || 0) / 100 / 12;
+      const n = 120;
+      const fv = r > 0 ? m * ((Math.pow(1 + r, n) - 1) / r) : m * n;
+      document.getElementById("leakOut").textContent =
+        "Yearly cost: $" + (m * 12).toLocaleString(undefined, {maximumFractionDigits: 0}) +
+        "  |  10-Yr Invested Value: $" + fv.toLocaleString(undefined, {maximumFractionDigits: 0});
+
+      let bal = Math.max(0, parseFloat(document.getElementById("bal").value) || 0);
+      const mr = Math.max(0, parseFloat(document.getElementById("apr").value) || 0) / 100 / 12;
+      const pay = Math.max(1, parseFloat(document.getElementById("pay").value) || 1);
+      if (bal * mr >= pay) {
+        document.getElementById("aprOut").textContent = "Warning: Monthly interest ($" + (bal * mr).toFixed(0) + ") exceeds payment — balance never pays off!";
+        return;
+      }
+      let months = 0, interest = 0;
+      while (bal > 0.01 && months < 600) {
+        const intr = bal * mr;
+        interest += intr;
+        bal = bal + intr - pay;
+        months++;
+      }
+      document.getElementById("aprOut").textContent =
+        "Payoff time: " + (months / 12).toFixed(1) + " yrs (" + months + " mos)  |  Total interest paid: $" +
+        interest.toLocaleString(undefined, {maximumFractionDigits: 0});
+    }
+    calc();
+  </script>
+</body>
+</html>
